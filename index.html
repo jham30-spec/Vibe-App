@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe | Profile Studio</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <div class="app-shell">
+        <!-- 3. SIDEBAR AND NAVIGATION -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">✦</span>vibe<span class="brand-dot">.</span>
+            </div>
+            
+            <div class="side-label">YOUR STUDIO</div>
+            <nav>
+                <a href="#" class="nav-item active"><span>◉</span> Profile Builder</a>
+                <a href="#" class="nav-item"><span>✧</span> Username Lab</a>
+                <a href="#" class="nav-item"><span>⌁</span> Text Cleaner</a>
+                <a href="#" class="nav-item"><span>▤</span> Saved Handles</a>
+            </nav>
+
+            <div class="side-note">
+                <span>⚡ DEVELOPER MODE</span>
+                <p>Built with JavaScript strings, functions, arrays, loops, and conditionals.</p>
+            </div>
+        </aside>
+
+        <!-- MAIN INTERFACE -->
+        <main>
+            <!-- 4. TOP HEADER -->
+            <header class="topbar">
+                <div class="crumb">Workspace <span>/</span> Profile Studio</div>
+                <div class="status"><i></i>All systems ready</div>
+            </header>
+
+            <!-- 5. PAGE CONTENT AND HEADINGS -->
+            <div class="content">
+                <div class="eyebrow">✦ YOUR CREATIVE SPACE</div>
+                <h1>Make your <em>mark.</em></h1>
+                <p class="subtitle">Create your profile, discover your perfect handle, and make your digital identity yours.</p>
+
+                <!-- 6. WORKSPACE AND PANELS -->
+                <div class="workspace">
+                    
+                    <!-- LEFT COLUMN: CONTROLS -->
+                    <div class="controls">
+                        
+                        <!-- 01 THE BASICS -->
+                        <section class="panel">
+                            <div class="section-heading">
+                                <div>
+                                    <span class="step">01</span>
+                                    <h2>The basics</h2>
+                                </div>
+                                <span class="tag">PROFILE</span>
+                            </div>
+
+                            <div class="field-row">
+                                <label for="firstName">First name</label>
+                                <input type="text" id="firstName" value="Jordan">
+                                  <label for="lastName">Last name</label>
+                                  <input type="text" id="lastName" value="Williams">
+                            </div>
+
+
+                            <label for="bio">About you <span class="hint">(max 100 characters)</span>
+                                <textarea id="bio" maxlength="100" rows="3">Basketball, good music & good vibes 🏀</textarea>
+                            </label>
+                            <div class="counter" id="bioCount">0 / 100</div>
+
+                            <button type="button" class="primary" id="buildProfile">Generate my profile →</button>
+
+                                Generate my profile <span>→</span>
+                            </button>
+                        </section>
+
+                        <!-- 02 USERNAME LAB -->
+                        <section class="panel">
+                            <div class="section-heading">
+                                <div>
+                                    <span class="step">02</span>
+                                    <h2>Username lab</h2>
+                                </div>
+                                <span class="tag">STRINGS</span>
+                            </div>
+                            <p class="section-description">Choose a style. Vibe uses string operations to make a handle from your name.</p>
+
+                            <div class="styles">
+                                <button type="button" class="style-option selected" data-style="classic" aria-pressed="true">
+                                    <strong>✦ Classic</strong>
+                                    <small>First 3 + last 3</small>
+                                </button>
+                                <button type="button" class="style-option" data-style="mirror" aria-pressed="false">
+                                    <strong>⇄ Mirror</strong>
+                                    <small>Reverse + original</small>
+                                </button>
+                                <button type="button" class="style-option" data-style="initials" aria-pressed="false">
+                                    <strong>◎ Initials</strong>
+                                    <small>First letters + vibe</small>
+                                </button>
+                            </div>
+
+                            <button type="button" class="secondary" id="generateHandle">Generate username ↗</button>
+
+                            <div class="generated">
+                                <span>YOUR NEW HANDLE</span>
+                                <div>
+                                    <strong id="generatedHandle">@jorwil</strong>
+                                    <button type="button" id="saveHandle">＋ Save</button>
+                                </div>
+                                <small id="handleMessage">Ready to make it yours.</small>
+                            </div>
+                        </section>
+
+                        <!-- 03 TEXT CLEANER -->
+                        <section class="panel">
+                            <div class="section-heading">
+                                <div>
+                                    <span class="step">03</span>
+                                    <h2>Text cleaner</h2>
+                                </div>
+                                <span class="tag">SLICE()</span>
+                            </div>
+                            <p class="section-description">Remove the first two and last two characters from a string.</p>
+
+                            <label for="dirtyText">Original text</label>
+                            <input type="text" id="dirtyText" value="@@Jordan##">
+
+
+                            <button type="button" class="secondary" id="cleanText" style="margin-top: 10px;">Clean text ↗</button>
+
+                            <div class="clean-output">
+                                <span>CLEAN RESULT</span>
+                                <strong id="cleanResult">-</strong>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- RIGHT COLUMN: PREVIEW PANEL -->
+                    <div class="preview-column">
+                        <div class="preview-title">
+                            <span>LIVE PREVIEW</span>
+                            <span class="live-dot">● Live</span>
+                        </div>
+
+                        <!-- 11. LIVE PROFILE PREVIEW CARD -->
+                        <div class="profile-card">
+                            <div class="cover" id="profileBackground">
+                                <span class="cover-orb"></span>
+                            </div>
+                            
+                            <div class="profile-body">
+                                <div class="avatar">
+                                    <img id="profilePhoto" src="images/jordan.png" alt="Profile picture" style="display: none;">
+                                    <span id="avatarInitials" class="avatar-initials">JW</span>
+                                </div>
+
+                                <span class="profile-badge">✦ CREATOR</span>
+                                <h2 id="previewName">Jordan Williams</h2>
+                                <p class="handle" id="previewHandle">@jorwil</p>
+                                <p class="bio" id="previewBio">Basketball, good music & good vibes 🏀</p>
+
+                                <!-- 14. PROFILE STATISTICS -->
+                                <div class="stats">
+                                    <div>
+                                        <strong id="charCount">6</strong>
+                                        <span>Handle length</span>
+                                    </div>
+                                    <div>
+                                        <strong id="initialsDisplay">JW</strong>
+                                        <span>Initials</span>
+                                    </div>
+                                    <div>
+                                        <strong id="styleDisplay">Classic</strong>
+                                        <span>Style</span>
+                                    </div>
+                                </div>
+
+                                <div class="profile-footer">YOUR IDENTITY. YOUR VIBE. ✦</div>
+                            </div>
+                        </div>
+
+                        <!-- 15. SAVED USERNAMES PANEL -->
+                        <div class="panel saved-panel">
+                            <div class="section-heading" style="margin-bottom: 14px;">
+                                <h2>Saved handles</h2>
+                                <span class="tag" id="savedCount">0 SAVED</span>
+                            </div>
+
+                            <ul class="saved-list" id="savedList">
+                                <li class="empty">Your saved usernames will appear here.</li>
+                            </ul>
+                            
+                            <button type="button" class="text-button" id="clearSaved">Clear saved handles</button>
+                        </div>
+
+                        <!-- 16. AP CSP TIP -->
+                        <div class="panel tip-panel" style="margin-top: 20px;">
+                          <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;">
+                              <strong>💡 AP CSP Tip:</strong> This app uses <em>procedural abstraction</em> via JavaScript functions to manage usernames and clean strings efficiently.
+                            </p>
+                        </div>
+                    </div> <!-- Closes preview-column -->
+                </div> <!-- Closes app-layout -->
+            </main>
+        </div> <!-- Closes app-container -->
+
+        <!-- THE CRITICAL MISSING CONNECTION -->
+        <script src="script.js"></script>
+    </body>
+</html>
+
